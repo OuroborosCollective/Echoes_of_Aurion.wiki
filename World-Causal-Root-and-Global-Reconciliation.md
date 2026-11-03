@@ -49,9 +49,9 @@ When an epoch concludes, `computeZoneEpochRoot` aggregates these tick references
 
 ```mermaid
 graph TD
-    sub5[""AurionZoneReceiptReference[]""] -->|Passed to| sub6[""computeZoneEpochRoot""]
-    sub6 -->|Produces| sub7[""ZoneEpochRoot Commitment""]
-    sub7 -->|Stored in| sub8[""aurionCausalTickReceipts""]
+    sub5["AurionZoneReceiptReference[]"] -->|Passed to| sub6["computeZoneEpochRoot"]
+    sub6 -->|Produces| sub7["ZoneEpochRoot Commitment"]
+    sub7 -->|Stored in| sub8["aurionCausalTickReceipts"]
 
     classDef default stroke:#000,fill:#fff;
 ```
@@ -69,11 +69,11 @@ To prevent expensive repeated recomputation of immutable historical epochs, `Ver
 
 ```mermaid
 graph TD
-    sub9[""AurionWorldCausalRootService.replay""] -->|Queries| sub10[""VerifiedEpochReplayCache""]
-    sub10 -->|Cache Miss| sub11[""aurionGlobalStateProofs""]
-    sub11 -->|Fetches Zone Receipts| sub12[""aurionCausalTickReceipts""]
-    sub12 -->|Computes Roots| sub13[""computeWorldCausalRoot""]
-    sub13 -->|Returns Verdict| sub14[""WorldCausalRootReplayVerdict""]
+    sub9["AurionWorldCausalRootService.replay"] -->|Queries| sub10["VerifiedEpochReplayCache"]
+    sub10 -->|Cache Miss| sub11["aurionGlobalStateProofs"]
+    sub11 -->|Fetches Zone Receipts| sub12["aurionCausalTickReceipts"]
+    sub12 -->|Computes Roots| sub13["computeWorldCausalRoot"]
+    sub13 -->|Returns Verdict| sub14["WorldCausalRootReplayVerdict"]
 
     classDef default stroke:#000,fill:#fff;
 ```

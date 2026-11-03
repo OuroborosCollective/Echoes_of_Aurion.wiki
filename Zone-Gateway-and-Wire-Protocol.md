@@ -61,7 +61,7 @@ graph TD
     OriginCheck -->|No| Destroy["socket.destroy() 403"]
     OriginCheck -->|Yes| Upgrade["wss.handleUpgrade()"]
     Upgrade -->|Connection Event| Timer["Start HELLO_TIMEOUT_MS 5000ms"]
-    Timer -->|Receive Message| ParseHello{parseZoneHello()}
+    Timer -->|Receive Message| ParseHello{"parseZoneHello()"}
     ParseHello -->|Invalid / Timeout| CloseViolation["closePolicyViolation() 1008"]
     ParseHello -->|Valid Hello| ConsumeTicket["consumeTicket() ZoneTicketConsumer"]
     ConsumeTrust{Ticket Valid?} -->|No| CloseViolation

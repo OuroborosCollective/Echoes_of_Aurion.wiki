@@ -70,7 +70,7 @@ Heightmaps and seams are governed by `generateDeterministicTerrainChunk()` and v
 
 ```mermaid
 graph TD
-    subcode ["Code Entity Space: Terrain & CAG Pipeline"]
+    subgraph subcode ["Code Entity Space: Terrain & CAG Pipeline"]
         A["generateBaseWorldChunk(input)"] --> B["generateDeterministicTerrainChunk(input)"]
         B --> C["verifyTerrainSeam(current, adjacent, direction)"]
         B --> D["buildWorldChunkTerrainCagProbe(chunk)"]
@@ -102,7 +102,7 @@ Projections are verified against the global causal root using `readConfirmedChun
 
 ```mermaid
 graph TD
-    subcode ["Code Entity Space: World Slice & Projection"]
+    subgraph subcode ["Code Entity Space: World Slice & Projection"]
         A["worldCausalRootService.read(worldId, epoch)"] --> B["readConfirmedChunkAssetProjection(worldId, epoch, coordinate)"]
         B --> C["verifyExplorationActorObservation(...)"]
         C --> D["recordExplorationDiscovery(userId, input)"]

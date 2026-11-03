@@ -72,7 +72,7 @@ graph TD
       B["Template Registry"]
     end
     subgraph CodeEntitySpace["Code Entity Space"]
-      C["QuestTemplateRegistry" --> D["shared/aurionQuestContract.ts:QuestTemplateVersionSchema"]]
+      C["QuestTemplateRegistry"] --> D["shared/aurionQuestContract.ts:QuestTemplateVersionSchema"]
       E["shared/aurionQuestContract.ts:QuestNodeSchema"] --> F["shared/aurionQuestContract.ts:QuestObjectiveRequirementSchema"]
     end
     A --> C
@@ -107,7 +107,7 @@ graph TD
       J["Plan Composition"]
     end
     subgraph CodeEntitySpace["Code Entity Space"]
-      K["WorldFactEngine" --> L["server/questCompiler/runtime.ts:compileAndOfferQuest"]]
+      K["WorldFactEngine"] --> L["server/questCompiler/runtime.ts:compileAndOfferQuest"]
       M["CandidateResolver.resolveCandidates"] --> N["CandidateResolver.selectWinningTemplate"]
       O["computeSeedDigest"] --> P["QuestComposer.composePlan"]
     end

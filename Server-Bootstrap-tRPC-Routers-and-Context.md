@@ -41,7 +41,9 @@ The backend service initializes via an Express application instance configured t
 In development mode, `setupVite` mounts the Vite middleware onto the Express application, injecting HMR clients and handling custom `index.html` transformations [`[server/_core/vite.ts:8-40](https://github.com/OuroborosCollective/Echoes_of_Aurion/blob/main/server/_core/vite.ts#L8-L40)`]. In production, `serveStatic` serves pre-built client artifacts from the distribution directory [`[server/_core/vite.ts:67-85](https://github.com/OuroborosCollective/Echoes_of_Aurion/blob/main/server/_core/vite.ts#L67-L85)`].
 
 ```mermaid
-title "Bootstrap and Request Entry Pipeline"
+---
+title: "Bootstrap and Request Entry Pipeline"
+---
 graph TD
     A["Node.js Entry"] --> B["Express App Initialization"]
     B --> C["setupVite(app, server)"]
@@ -64,7 +66,9 @@ The request context bridges incoming HTTP requests with tRPC procedures by execu
 2. **Preview/Browser JWTs**: Verified using session signing secrets and cookie parsers [`[server/_core/sdk.ts:166-212](https://github.com/OuroborosCollective/Echoes_of_Aurion/blob/main/server/_core/sdk.ts#L166-L212)`].
 
 ```mermaid
-title "SDK Request Authentication Flow"
+---
+title: "SDK Request Authentication Flow"
+---
 graph TD
     Req["Incoming HTTP Request"] --> SDK["SDKServer.authenticateRequest()"]
     SDK --> CheckBearer{"Has Bearer Token?"}
@@ -92,7 +96,9 @@ It merges core game mutations, inventory transactions, and modular domain sub-ro
 - `investigationJournalRouter` [`[server/routers.ts:61-61](https://github.com/OuroborosCollective/Echoes_of_Aurion/blob/main/server/routers.ts#L61-L61)`]
 
 ```mermaid
-title "tRPC appRouter Sub-System Hierarchy"
+---
+title: "tRPC appRouter Sub-System Hierarchy"
+---
 graph TD
     Root["appRouter (routers.ts)"] --> Auth["Auth & Profiles"]
     Root --> Inv["Inventory & Manipulation"]

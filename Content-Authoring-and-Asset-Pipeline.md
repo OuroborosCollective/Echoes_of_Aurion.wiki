@@ -57,13 +57,13 @@ Clients interact with this layer through native mobile UI components in Godot (`
 ```mermaid
 graph TD
     subgraph "Natural Language Space"
-        UserProposal[""AdminQuestDraftProposal""]
-        QuestEditorUI[""GodotWeltstudioUI""]
+        UserProposal["AdminQuestDraftProposal"]
+        QuestEditorUI["GodotWeltstudioUI"]
     end
     subgraph "Code Entity Space"
-        Router[""aurionQuestRouter.ts""]
-        Service[""AdminQuestStudioService""]
-        Persistence[""aurionAuthoringPersistence.ts""]
+        Router["aurionQuestRouter.ts"]
+        Service["AdminQuestStudioService"]
+        Persistence["aurionAuthoringPersistence.ts"]
     end
     UserProposal --> QuestEditorUI
     QuestEditorUI -->|tRPC Mutation| Router
@@ -84,13 +84,13 @@ Administrators utilize batch upload interfaces (`GlbUpload.tsx`) equipped with L
 ```mermaid
 graph TD
     subgraph "Natural Language Space"
-        UploadUI[""SmartUploadComponent""]
-        AssetFile[""BinaryGLBFile""]
+        UploadUI["SmartUploadComponent"]
+        AssetFile["BinaryGLBFile"]
     end
     subgraph "Code Entity Space"
-        Classifier[""classifyGlbBase64""]
-        Store[""glbImportStore.ingest""]
-        Schema[""glbImportReceiptSchema""]
+        Classifier["classifyGlbBase64"]
+        Store["glbImportStore.ingest"]
+        Schema["glbImportReceiptSchema"]
     end
     AssetFile --> UploadUI
     UploadUI -->|Base64 Payload| Classifier

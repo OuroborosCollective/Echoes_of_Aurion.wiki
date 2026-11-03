@@ -55,7 +55,9 @@ The server implements standard OAuth 2.0 protected resource metadata at `/.well-
 The authorization pipeline parses claims, validates audience bindings against `AURION_ADMIN_MCP_RESOURCE_URL`, checks expiration against operational clock utilities, and resolves the actor against database admin records [server/adminMcpProtocol.ts:103-162(), server/adminMcp.ts:121-131()].
 
 ```mermaid
-title "Admin MCP Authentication and Scope Resolution Flow"
+---
+title: "Admin MCP Authentication and Scope Resolution Flow"
+---
 graph TD
     Client["HTTP Client / ChatGPT / n8n"] -->|"POST /admin-mcp (Bearer Token)"| Route["server/adminMcp.ts REGISTERED_ROUTE"]
     Route -->|"bearerToken(request)"| Validator["server/adminMcpProtocol.ts parseAurionAdminMcpTokenClaims"]
@@ -94,7 +96,9 @@ The dev control channel enforces strict security invariants within `server/devCo
 4. **Isolated Fixture Boundary**: Dev tools execute exclusively against an isolated instance of `AuthoritativeMovementZone` (`observatory_threshold`), preventing any mutation of the global live `ZoneRegistry` [server/devControlChannel.ts:24-29(), server/devControlProtocol.ts:105()].
 
 ```mermaid
-title "Natural Language to Code Entity Mapping: Dev Control & Fixture Runtime"
+---
+title: "Natural Language to Code Entity Mapping: Dev Control & Fixture Runtime"
+---
 graph LR
     NL_Dev["Local Developer / Test Script"] -->|"POST /dev/admin-mcp"| Code_Router["server/devControlChannel.ts createDevControlMcpServer"]
     Code_Router -->|"verifyDevControlAuthorization()"| Code_Proto["server/devControlProtocol.ts verifyDevControlAuthorization"]

@@ -45,14 +45,14 @@ The native auth lifecycle follows a strict sequence:
 
 ```mermaid
 graph TD
-    subcode ["Code Entity Space"]
+    subgraph subcode ["Code Entity Space"]
         Start["AurionNativeAuthStart.begin()"] --> HttpReq["HTTPRequest (/api/native-auth/start)"]
         Callback["AurionNativeAuthStart.complete_callback()"] --> Exchange["HTTPRequest (/api/native-auth/exchange)"]
         Exchange --> Tokens["AurionNativeAuthTokens.accept_token_response()"]
         Tokens --> Storage["In-Memory Token Store"]
         Refresh["AurionNativeAuthTokens.begin_refresh()"] --> RefReq["HTTPRequest (/api/native-auth/refresh)"]
     end
-    subnl ["Natural Language Space"]
+    subgraph subnl ["Natural Language Space"]
         BrowserHandoff["Browser Handoff & PKCE"] --> Start
         AppLink["App Link Callback"] --> Callback
         TokenValidation["Strict TTL & Opaque Check"] --> Tokens
@@ -70,7 +70,7 @@ When a protected endpoint such as `/api/trpc/gameplay.issueZoneTicket?batch=1` r
 
 ```mermaid
 graph TD
-    subcode ["Code Entity Space"]
+    subgraph subcode ["Code Entity Space"]
         Call["AurionApi.issue_zone_ticket()"] --> CheckAuth["AurionNativeAuthStart.access_token()"]
         CheckAuth --> Send["HTTPRequest.request()"]
         Send --> Response["AurionApi._on_request_completed()"]
@@ -95,7 +95,7 @@ Key transport and codec safety mechanisms:
 
 ```mermaid
 graph TD
-    subcode ["Code Entity Space"]
+    subgraph subcode ["Code Entity Space"]
         Connect["AurionZoneSocket.connect_zone()"] --> Peer["WebSocketPeer.connect_to_url()"]
         Peer --> Poll["AurionZoneSocket._process()"]
         Poll --> Read["WebSocketPeer.get_packet()"]
@@ -106,7 +106,7 @@ graph TD
         Parse -->|Combat| EmitCombat["emit_signal('zone_combat')"]
         Parse -->|Reject| EmitReject["emit_signal('zone_rejected')"]
     end
-    subnl ["Natural Language Space"]
+    subgraph subnl ["Natural Language Space"]
         WSSConnect["Secure WebSocket Handshake"] --> Connect
         PacketLoop["10Hz Packet Polling Loop"] --> Poll
         WireValidation["Strict v5 JSON & Integer Guard"] --> Codec

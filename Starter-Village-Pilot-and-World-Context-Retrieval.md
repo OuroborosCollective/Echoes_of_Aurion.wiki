@@ -85,7 +85,7 @@ sequenceDiagram
     Sel->>Store: bind / verify persistence
     Store-->>Sel: confirmed PublicCharacterSelection
     Sel-->>UI: 200 OK + selection readback
-    Note over UI: Gates released; Open World entry allowed
+    Note over UI: Gates released#59; Open World entry allowed
 ```
 *Diagram 2: Sequence of RPC and REST calls between the character picker client component and the server-side catalog persistence layer.*
 

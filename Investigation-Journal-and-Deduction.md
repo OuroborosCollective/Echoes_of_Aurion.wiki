@@ -43,9 +43,9 @@ The core derivation function `buildInvestigationJournal` groups claims by canoni
 
 ```mermaid
 graph TD
-    A["RumorProjection"] -->| "buildInvestigationGraph()" | B["InvestigationGraph"]
-    B -->| "buildInvestigationJournal()" | C["InvestigationJournal"]
-    C -->| "read()" | D["InvestigationJournalModal"]
+    A["RumorProjection"] -->|"buildInvestigationGraph()"| B["InvestigationGraph"]
+    B -->|"buildInvestigationJournal()"| C["InvestigationJournal"]
+    C -->|"read()"| D["InvestigationJournalModal"]
 ```
 *Sources: [shared/investigationJournalProtocol.ts:33-161](https://github.com/OuroborosCollective/Echoes_of_Aurion/blob/main/shared/investigationJournalProtocol.ts#L33-L161), [shared/investigationGraphProtocol.ts:67-170](https://github.com/OuroborosCollective/Echoes_of_Aurion/blob/main/shared/investigationGraphProtocol.ts#L67-L170)*.
 
@@ -70,10 +70,10 @@ Key technical invariants enforced in the client component:
 
 ```mermaid
 graph TD
-    A["InvestigationJournalModal"] -->| "onGuidanceChange()" | B["JournalGuidance"]
-    A -->| "toggle(claimId)" | C["SelectedClaimIds"]
-    C -->| "onSubmitDeduction()" | D["investigationDeductionRequestSchema"]
-    D -->| "submitDeduction" | E["investigationJournalRouter"]
+    A["InvestigationJournalModal"] -->|"onGuidanceChange()"| B["JournalGuidance"]
+    A -->|"toggle(claimId)"| C["SelectedClaimIds"]
+    C -->|"onSubmitDeduction()"| D["investigationDeductionRequestSchema"]
+    D -->|"submitDeduction"| E["investigationJournalRouter"]
 ```
 *Sources: [client/src/components/InvestigationJournalModal.tsx:33-96](https://github.com/OuroborosCollective/Echoes_of_Aurion/blob/main/client/src/components/InvestigationJournalModal.tsx#L33-L96), [shared/investigationClientContract.ts:1-11](https://github.com/OuroborosCollective/Echoes_of_Aurion/blob/main/shared/investigationClientContract.ts#L1-L11)*.
 
@@ -87,10 +87,10 @@ The backend exposes investigation journal operations through the tRPC router `in
 
 ```mermaid
 graph TD
-    A["ClientRequest"] -->| "trpc:investigationJournal.read" | B["investigationJournalRouter"]
-    B -->| "readInvestigationJournalForUser()" | C["MariaDB Storage"]
-    A -->| "trpc:investigationJournal.submitDeduction" | D["investigationJournalRouter"]
-    D -->| "validateAndRecordInvestigationDeduction()" | E["aurionInvestigationDeductionReceipts"]
+    A["ClientRequest"] -->|"trpc:investigationJournal.read"| B["investigationJournalRouter"]
+    B -->|"readInvestigationJournalForUser()"| C["MariaDB Storage"]
+    A -->|"trpc:investigationJournal.submitDeduction"| D["investigationJournalRouter"]
+    D -->|"validateAndRecordInvestigationDeduction()"| E["aurionInvestigationDeductionReceipts"]
 ```
 *Sources: [server/investigationJournalRouter.ts:11-49](https://github.com/OuroborosCollective/Echoes_of_Aurion/blob/main/server/investigationJournalRouter.ts#L11-L49), [drizzle/0076_aurion_investigation_deduction_receipts.sql:1-14](https://github.com/OuroborosCollective/Echoes_of_Aurion/blob/main/drizzle/0076_aurion_investigation_deduction_receipts.sql#L1-L14)*.
 

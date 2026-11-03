@@ -47,7 +47,7 @@ graph TD
     DB --> Schema["Database Schema\ndrizzle/schema.ts"]
     SDK --> Auth["Native & OAuth Auth\nserver/_core/sdk.ts"]
     
-    sub: "Code Entity Space"
+    %% Code Entity Space
     classDef code font-family:monospace;
     class Express,SDK,DB,Schema code
 ```

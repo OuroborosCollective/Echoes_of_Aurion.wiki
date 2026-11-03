@@ -41,13 +41,14 @@ The core simulation engine is hosted within `AuthoritativeMovementZone` (`[serve
 
 ```mermaid
 graph TD
-    subcode ["Code Entity Space"]
+    subgraph subcode ["Code Entity Space"]
     Gateway["registerZoneGateway() \n server/zoneGateway.ts"] --> Zone["AuthoritativeMovementZone \n server/zoneRuntime.ts"]
     Zone --> MobRt["ZoneMobRuntime \n server/zoneMobRuntime.ts"]
     Zone --> ResRt["ZoneResourceRuntime \n server/zoneResourceRuntime.ts"]
     Zone --> Collision["worldNatureCollision \n server/worldNatureCollision.ts"]
     Zone --> Recorder["AurionTickRecorder \n server/causality/tickRecorder.ts"]
     Recorder --> Persistence["globalCausalPersistence \n server/causality/persistence.ts"]
+    end
 ```
 *Figure 1: Zone simulation component relationships bridging runtime entry points to persistence modules.*
 
